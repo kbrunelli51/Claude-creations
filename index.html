@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>USGS Critical Minerals Dashboard 2026</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1>Critical Minerals</h1>
+            <p class="subtitle">USGS Mineral Commodity Summaries 2026 | 60 Commodities</p>
+        </header>
+
+        <!-- Key Stats -->
+        <section class="stats-grid">
+            <div class="stat-card">
+                <span class="stat-value" id="total-minerals">60</span>
+                <span class="stat-label">Critical Minerals</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-value" id="high-reliance">23</span>
+                <span class="stat-label">100% Import Reliant</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-value" id="china-dominant">35</span>
+                <span class="stat-label">China Top Source</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-value" id="net-exporters">3</span>
+                <span class="stat-label">Net Exporters</span>
+            </div>
+        </section>
+
+        <!-- Filters -->
+        <section class="filters">
+            <div class="filter-group">
+                <label>Category</label>
+                <select id="category-filter">
+                    <option value="all">All Minerals</option>
+                    <option value="ree">Rare Earth Elements</option>
+                    <option value="pgm">Platinum Group</option>
+                    <option value="battery">Battery Materials</option>
+                    <option value="tech">Technology Metals</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label>Import Reliance</label>
+                <select id="reliance-filter">
+                    <option value="all">All Levels</option>
+                    <option value="100">100% Reliant</option>
+                    <option value="high">High (>75%)</option>
+                    <option value="medium">Medium (25-75%)</option>
+                    <option value="low">Low (<25%)</option>
+                    <option value="exporter">Net Exporter</option>
+                </select>
+            </div>
+            <div class="search-group">
+                <input type="text" id="search" placeholder="Search minerals...">
+            </div>
+        </section>
+
+        <!-- Main Content Grid -->
+        <div class="main-grid">
+            <!-- Left Panel: Mineral List -->
+            <section class="mineral-list-panel">
+                <h2>Minerals</h2>
+                <div class="mineral-list" id="mineral-list">
+                    <!-- Populated by JS -->
+                </div>
+            </section>
+
+            <!-- Center Panel: Charts -->
+            <section class="charts-panel">
+                <div class="chart-container">
+                    <h3>Import Reliance Distribution</h3>
+                    <canvas id="reliance-chart"></canvas>
+                </div>
+                <div class="chart-container">
+                    <h3>Top Import Sources</h3>
+                    <canvas id="sources-chart"></canvas>
+                </div>
+                <div class="chart-container country-prod-panel" id="country-prod-panel" style="display: none;">
+                    <h3>Production by Country</h3>
+                    <div class="country-prod-chart-container">
+                        <canvas id="country-prod-chart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Panel: Detail View -->
+            <section class="detail-panel" id="detail-panel">
+                <div class="detail-placeholder">
+                    <p>Select a mineral to view details</p>
+                </div>
+            </section>
+        </div>
+
+        <!-- Production Timeline -->
+        <section class="timeline-section">
+            <h2>Production Timeline</h2>
+            <div class="timeline-controls">
+                <select id="timeline-mineral">
+                    <option value="Lithium">Lithium</option>
+                    <option value="Cobalt">Cobalt</option>
+                    <option value="Copper">Copper</option>
+                    <option value="Nickel">Nickel</option>
+                    <option value="Graphite">Graphite</option>
+                </select>
+            </div>
+            <div class="timeline-chart-container">
+                <canvas id="timeline-chart"></canvas>
+            </div>
+        </section>
+
+        <!-- World Map Placeholder -->
+        <section class="map-section">
+            <h2>Global Production Concentration</h2>
+            <div class="concentration-grid" id="concentration-grid">
+                <!-- Populated by JS -->
+            </div>
+        </section>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
